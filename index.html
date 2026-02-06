@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nandipa Sibanda</title>
+
+    <style>
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+
+        h1 { color: #d63384; margin-bottom: 20px; }
+
+        .gif-container img { width: 150px; border-radius: 10px; }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; font-weight: bold; }
+        #noBtn { background-color: #adb5bd; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="hearts" id="hearts"></div>
+
+    <div id="container">
+        <div id="questionPage">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIybHh6bm01bXV4eWF5Z3R4eXl4eXl4eXl4eXl4eXl4eXl4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute hearts">
+            </div>
+
+            <h1>Nandipa Sibanda, will you be my Valentine? 💖</h1>
+
+            <div class="buttons">
+                <button id="yesBtn">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const hearts = document.getElementById("hearts");
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            hearts.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHeart, 500);
+
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        let yesFontSize = 18;
+
+        const phrases = [
+            "Are you sure?",
+            "Really think about it…",
+            "You clicked no by mistake!",
+            "Try again 😌",
+            "Come on now…",
+            "Don't break my heart 😭",
+            "Last chance 👀",
+            "You know you want to say yes 😏"
+        ];
+
+        let clickCount = 0;
+
+        noBtn.addEventListener('click', () => {
+            yesFontSize += 20;
+            yesBtn.style.fontSize = `${yesFontSize}px`;
+            yesBtn.style.padding = `${yesFontSize / 2}px ${yesFontSize}px`;
+
+            const index = clickCount % phrases.length;
+            noBtn.innerText = phrases[index];
+            clickCount++;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            window.location.href = "yes.html";
+        });
+    </script>
+
+</body>
+</html>
